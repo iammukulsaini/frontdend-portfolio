@@ -1,0 +1,82 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  section[id] {
+    scroll-margin-top: 5.5rem;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+
+  body {
+    @apply bg-canvas-light text-ink-light dark:bg-canvas-dark dark:text-ink-dark font-sans selection:bg-accent-lime selection:text-ink-light;
+    background-image: radial-gradient(rgba(17, 17, 21, 0.085) 1px, transparent 1px);
+    background-size: 22px 22px;
+  }
+
+  .dark body {
+    background-image: radial-gradient(rgba(250, 247, 238, 0.085) 1px, transparent 1px);
+    background-size: 22px 22px;
+  }
+
+  *:focus-visible {
+    @apply outline-2 outline-offset-2 outline-accent-cobalt dark:outline-accent-limeBright;
+  }
+}
+
+@layer components {
+  .wb-card {
+    @apply rounded-card border-2 border-ink-light bg-surface-light shadow-brutal transition-[transform,box-shadow,background-color,border-color] duration-200 ease-out dark:border-ink-dark dark:bg-surface-dark dark:shadow-[4px_4px_0px_0px_#FAF7EE];
+  }
+
+  .wb-card-interactive {
+    @apply wb-card hover:-translate-x-[2px] hover:-translate-y-[2px] hover:shadow-brutal-md dark:hover:shadow-[6px_6px_0px_0px_#FAF7EE];
+  }
+
+  .wb-card-muted {
+    @apply rounded-card border-2 border-ink-light bg-surface-mutedLight dark:border-ink-dark dark:bg-surface-mutedDark;
+  }
+
+  .wb-chip {
+    @apply inline-flex items-center gap-1.5 rounded-pill border-2 border-ink-light bg-surface-light px-3 py-1 font-mono text-xs font-bold tracking-tight text-ink-light dark:border-ink-dark dark:bg-surface-mutedDark dark:text-ink-dark;
+  }
+
+  .wb-annotation {
+    @apply font-mono text-xs font-bold tracking-tight text-ink-mutedLight dark:text-ink-mutedDark;
+  }
+}
+
+@media (pointer: fine) {
+  body.has-custom-cursor,
+  body.has-custom-cursor a,
+  body.has-custom-cursor button,
+  body.has-custom-cursor [role="button"],
+  body.has-custom-cursor [role="switch"],
+  body.has-custom-cursor [role="tab"] {
+    cursor: none;
+  }
+
+  body.has-custom-cursor input,
+  body.has-custom-cursor textarea,
+  body.has-custom-cursor select {
+    cursor: text;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-marquee,
+  .animate-marquee-reverse {
+    animation: none !important;
+  }
+}
